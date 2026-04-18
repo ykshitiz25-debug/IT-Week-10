@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Week 10</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+      background: #f0f0f0;
+    }
+
+    h2 {
+      background: #3b82b6;
+      color: white;
+      padding: 8px;
+    }
+
+    .box {
+      background: white;
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 5px;
+      margin: 5px;
+    }
+
+    button {
+      padding: 6px 14px;
+      background: #3b82b6;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin: 5px;
+    }
+
+    #q7table {
+      border-collapse: collapse;
+      width: 50%;
+    }
+
+    #q7table th {
+      background: #3b82b6;
+      color: white;
+      padding: 8px;
+      border: 1px solid #ccc;
+    }
+
+    #q7table td {
+      padding: 8px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+
+    img {
+      width: 150px;
+      height: 110px;
+      object-fit: cover;
+      margin: 5px;
+      border: 2px solid #ccc;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Week 10 - JavaScript Exercises</h1>
+
+  <!-- Q1 -->
+  <div class="numbers">
+    <h2>Q1 - Variables: Numeric, Float, String, Boolean</h2>
+    <div id="q1"></div>
+    <script>
+      var num = 67;
+      var flt = 1.74;
+      var str = "The British College";
+      var bool = true;
+      document.getElementById("q1").innerHTML =
+        "Numeric: " + num + "<br>" +
+        "Float: " + flt + "<br>" +
+        "String: " + str + "<br>" +
+        "Boolean: " + bool;
+    </script>
+  </div>
+
+  <!-- Q2 -->
+  <div class="nameid">
+    <h2>Q2 - Input Name and Student ID</h2>
+    Name: <input type="text" id="name">
+    Student ID: <input type="text" id="sid">
+    <button onclick="
+    var n = document.getElementById('name').value;
+    var s = document.getElementById('sid').value;
+    alert('Name: ' + n + '\nStudent ID: ' + s);
+  ">Show Alert</button>
+  </div>
+
+  <!-- Q3 -->
+  <div class="ifelse">
+    <h2>Q3 - Grade (if-else if-else)</h2>
+    Marks: <input type="number" id="marks" min="0" max="100">
+    <button onclick="
+    var m = parseInt(document.getElementById('marks').value);
+    var r;
+    if (m >= 80 && m <= 100) r = 'Distinction';
+    else if (m >= 60 && m < 80) r = 'First Division';
+    else if (m >= 50 && m < 60) r = 'Second Division';
+    else if (m >= 40 && m < 50) r = 'Third Division';
+    else r = 'Fail';
+    document.getElementById('q3out').innerHTML = 'Result: ' + r;
+  ">Check</button>
+    <p id="q3out"></p>
+  </div>
+
+  <!-- Q4 -->
+  <div class="day">
+    <h2>Q4 - Day of Week (switch-case)</h2>
+    Enter 1 to 7: <input type="number" id="daynum" min="1" max="7">
+    <button onclick="
+    var n = parseInt(document.getElementById('daynum').value);
+    var d;
+    switch(n) {
+      case 1: d = 'Sunday'; break;
+      case 2: d = 'Monday'; break;
+      case 3: d = 'Tuesday'; break;
+      case 4: d = 'Wednesday'; break;
+      case 5: d = 'Thursday'; break;
+      case 6: d = 'Friday'; break;
+      case 7: d = 'Saturday'; break;
+      default: d = 'Invalid';
+    }
+    document.getElementById('q4out').innerHTML = 'Day: ' + d;
+  ">Show Day</button>
+    <p id="q4out"></p>
+  </div>
+
+  <!-- Q5 -->
+  <div class="img">
+    <h2>Q5 - Display 4 Images using for loop</h2>
+    <div id="q5"></div>
+    <script>
+      for (var i = 1; i <= 4; i++) {
+        document.getElementById("q5").innerHTML += '<img src="' + i + '.jpg" alt="' + i + '.jpg">';
+      }
+    </script>
+  </div>
+
+  <!-- Q6 -->
+  <div class="multiply">
+    <h2>Q6 - Multiplication Table of 5</h2>
+    <div id="q6"></div>
+    <script>
+      for (var i = 1; i <= 10; i++) {
+        document.getElementById("q6").innerHTML += "5 x " + i + " = " + (5 * i) + "<br>";
+      }
+    </script>
+  </div>
+
+  <!-- Q7 -->
+  <div class="table">
+    <h2>Q7 - Table with Alternate Row Colors</h2>
+    <table id="q7table">
+      <tr>
+        <th>S.N.</th>
+        <th>Name</th>
+        <th>Image</th>
+      </tr>
+    </table>
+    <script>
+      var t = document.getElementById("q7table");
+      for (var i = 1; i <= 4; i++) {
+        var row = t.insertRow();
+        row.style.background = (i % 2 == 0) ? "#d0e8f8" : "#ffffff";
+        row.insertCell(0).innerHTML = i;
+        row.insertCell(1).innerHTML = "Name " + i;
+        row.insertCell(2).innerHTML = i + ".jpg";
+      }
+    </script>
+  </div>
+
+  <!-- Q8 -->
+  <div class="color">
+    <h2>Q8 - Array Join Methods</h2>
+    <div id="q8"></div>
+    <script>
+      var myColor = ["Red", "Green", "White", "Black"];
+      document.getElementById("q8").innerHTML =
+        myColor.toString() + "<br>" +
+        myColor.join() + "<br>" +
+        myColor.join('+');
+    </script>
+  </div>
+
+  <!-- Q9 -->
+  <div class="sum">
+    <h2>Q9 - Sum and Product of Array</h2>
+    <div id="q9"></div>
+    <script>
+      var array = [1, 9, 7, 3, 1, 2];
+      var s = 0, p = 1;
+      for (var i = 0; i < array.length; i++) {
+        s += array[i];
+        p *= array[i];
+      }
+      document.getElementById("q9").innerHTML =
+        "Array: [" + array + "]<br>Sum: " + s + "<br>Product: " + p;
+    </script>
+  </div>
+
+  <!-- Q10 -->
+  <div class="area">
+    <h2>Q10 - Area of Rectangle</h2>
+    Length: <input type="number" id="len">
+    Breadth: <input type="number" id="bre">
+    <button onclick="
+    function areaOfRectangle(l, b) { return l * b; }
+    var l = parseFloat(document.getElementById('len').value);
+    var b = parseFloat(document.getElementById('bre').value);
+    document.getElementById('q10out').innerHTML = 'Area = ' + areaOfRectangle(l, b);
+  ">Calculate</button>
+    <p id="q10out"></p>
+  </div>
+
+  <!-- Q11 -->
+  <div class="array">
+    <h2>Q11 - Add Items to Array and Display</h2>
+    <input type="text" id="text1">
+    <button onclick="add_element_to_array()">Add</button>
+    <button onclick="display_array()">Display</button>
+    <div id="Result"></div>
+    <script>
+      var x = 0;
+      var arr = [];
+
+      function add_element_to_array() {
+        arr[x] = document.getElementById("text1").value;
+        alert("Element: " + arr[x] + " Added at index " + x);
+        x++;
+        document.getElementById("text1").value = "";
+      }
+
+      function display_array() {
+        var e = "<hr>";
+        for (var y = 0; y < arr.length; y++) {
+          e += "Element " + y + " = " + arr[y] + "<br>";
+        }
+        document.getElementById("Result").innerHTML = e;
+      }
+    </script>
+  </div>
+
+</body>
+
+</html>
